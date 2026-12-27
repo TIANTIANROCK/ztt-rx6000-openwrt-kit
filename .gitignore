@@ -1,0 +1,7 @@
+backup/
+received/
+.serve/
+__pycache__/
+*.pyc
+*.tmp
+recv_*.bin
