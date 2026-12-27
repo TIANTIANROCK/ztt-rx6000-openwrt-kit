@@ -1,0 +1,4 @@
+05ebb31fd889b148022346179346d91c60a1b4518bdc4d8b9717a62aec638bed  tools/breed-mt7621-xiaomi-r3g.bin
+6757000263c743ce66864a05d2185dca50da129e90b5f36398e1a2827319b2e6  firmware/immortalwrt-ramips-mt7621-ztt_rx6k-initramfs-kernel.bin
+5091c890fa28212c5d5674ff953adfdffc0e846074f88959956eef71dde7392a  firmware/immortalwrt-ramips-mt7621-ztt_rx6k-squashfs-firmware.bin
+d7e2807e2574828773a54b10934680012bbfdfec00a50c15c7c19e17b76e4032  firmware/immortalwrt-ramips-mt7621-ztt_rx6k-squashfs-sysupgrade.bin
