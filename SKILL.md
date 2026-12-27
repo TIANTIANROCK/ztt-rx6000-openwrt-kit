@@ -142,7 +142,17 @@ python scripts/rtel.py "cat /etc/openwrt_release; cat /proc/mtd; cat /sys/class/
 - `br-lan` MAC 与机身标签一致（先比对后口头确认，不要在公开渠道打印真实 MAC）
 - `ra0` = `RX6000-5G` ch149，`rax0` = `RX6000` ch6
 
-最后提醒用户：**立即修改默认 root 密码**（`passwd root`），Web 与 SSH 共用系统账号。
+### 8.1 强制安全加固（不可跳过，见 SECURITY.md）
+
+本固件使用 `uhttpd 2020-11-23-f53a6399-2` 且默认暴露 `/ubus`，命中 `GHSA-788h-w5m4-j5xv`（未认证堆破坏 RCE）。刷完必须立刻执行：
+
+```bash
+python scripts/rtel.py "uci delete uhttpd.main.ubus_prefix; uci commit uhttpd; /etc/init.d/uhttpd restart"
+```
+
+验证 `POST http://<ROUTER_IP>/ubus` 返回 404，LuCI 登录与页面仍为 200。Lua 版 LuCI 不依赖 HTTP `/ubus`，关闭后零功能影响。
+
+同时要求用户**立即修改默认 root 密码**（`passwd root`），Web 与 SSH 共用系统账号；改密码不能替代上述 `/ubus` 缓解。
 
 ## 9. 固件来源与许可
 

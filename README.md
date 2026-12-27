@@ -14,6 +14,7 @@ MT7621A 双核 880MHz / 256MB DDR3 / 128MB NAND / AX1800（MT7915 + MT7975DN/MT7
 
 ```
 SKILL.md                          AI 可执行操作指南（核心）
+SECURITY.md                       安全公告：uhttpd /ubus RCE（GHSA-788h-w5m4-j5xv）与必做缓解
 README.md                         本文件
 NOTICE.md                         固件来源、许可与免责声明
 SHA256SUMS                        所有二进制校验值
@@ -57,8 +58,14 @@ SERVER_IP=<HOST_IP> python scripts/stage1_breed.py
 # 6. 刷专版固件并设置开机自启
 SERVER_IP=<HOST_IP> python scripts/stage2_firmware.py
 
-# 7. 登录 192.168.10.1，立刻 passwd root 改密码
+# 7. 安全加固（必做）：关闭 HTTP /ubus 并改密码
+python scripts/rtel.py "uci delete uhttpd.main.ubus_prefix; uci commit uhttpd; /etc/init.d/uhttpd restart"
+passwd root
 ```
+
+## 安全公告（v1.1 新增）
+
+打包的固件默认命中 `GHSA-788h-w5m4-j5xv`（OpenWrt uhttpd ubus JSON-RPC 未认证堆破坏 RCE）：`uhttpd 2020-11-23-f53a6399-2` + `/ubus` 暴露。WAN 默认拦截，LAN 侧可触发；改密码和 HTTPS 无法阻止。**刷完必须删除 `ubus_prefix` 并重启 uhttpd**，详见 `SECURITY.md`。
 
 ## 关键限制
 

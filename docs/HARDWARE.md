@@ -44,5 +44,6 @@ mtd7 07880000 ubi          (120M)
 
 - `ImmortalWrt 18.06-k5.4-SNAPSHOT`，内核 5.10.109（2024-10-01 编译），OpenSSL 1.1.1o 已 EOL，dropbear 2020.81。
 - 默认 `/etc/opkg/distfeeds.conf` 混用 `lede/snapshots`（当前内核 6.x）与 `18.06.9` 源，与 5.10 内核不匹配；安装额外包前需自行准备匹配归档源，勿直接混装内核模块。
+- 默认 `uhttpd` 暴露 HTTP `/ubus`，命中 `GHSA-788h-w5m4-j5xv`（未认证 RCE）；刷机后必须按 `SECURITY.md` 关闭。
 - WAN 未接入外网时 `sysntpd` 无法校时，系统时间会停在编译日期，影响 HTTPS 证书校验。
 - 无 USB 口、MIPS 32 位 + 237MB 内存：不支持 Docker、网络存储、4G 网卡；软件加密 VPN 吞吐有限。
